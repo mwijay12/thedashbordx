@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens in the shadcn/ui (Tailwind v4) shape.
+ *
+ * Fernly re-declares these same custom properties inside its own `.fy-root`
+ * scope so it can retint itself for light/dark and for the accent picker.
+ * Because every Tailwind colour below is mapped through `@theme inline`, the
+ * utilities inside the component (`bg-card`, `text-muted-foreground`, ...)
+ * resolve against the closest ancestor that defines them — i.e. Fernly itself.
+ */
+:root {
+  --radius: 0.75rem;
+  --background: #e9ebe9;
+  --foreground: #131a15;
+  --card: #fdfdfc;
+  --card-foreground: #131a15;
+  --popover: #fdfdfc;
+  --popover-foreground: #131a15;
+  --primary: #1d7347;
+  --primary-foreground: #f2f8f4;
+  --secondary: #f5f6f5;
+  --secondary-foreground: #131a15;
+  --muted: #f5f6f5;
+  --muted-foreground: #646d67;
+  --accent: #f5f6f5;
+  --accent-foreground: #131a15;
+  --destructive: #c23b3b;
+  --destructive-foreground: #fdeceb;
+  --border: #e3e7e4;
+  --input: #e3e7e4;
+  --ring: #1d7347;
+}
+
+.dark {
+  --background: #0a0e0b;
+  --foreground: #e7eee9;
+  --card: #172019;
+  --card-foreground: #e7eee9;
+  --popover: #172019;
+  --popover-foreground: #e7eee9;
+  --primary: #58b98a;
+  --primary-foreground: #06130c;
+  --secondary: #111712;
+  --secondary-foreground: #e7eee9;
+  --muted: #111712;
+  --muted-foreground: #9ba69f;
+  --accent: #111712;
+  --accent-foreground: #e7eee9;
+  --destructive: #f39191;
+  --destructive-foreground: #1b0d0d;
+  --border: #243029;
+  --input: #243029;
+  --ring: #58b98a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
